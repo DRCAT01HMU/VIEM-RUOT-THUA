@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cẩm Nang Viêm Ruột Thừa Cấp</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+        .table-container {
+            max-width: 1280px;
+            margin: auto;
+        }
+        th, td {
+            vertical-align: top;
+            text-align: left;
+        }
+        .highlight {
+            background-color: #1f2937 !important; /* bg-gray-800 */
+            outline: 2px solid #3b82f6; /* blue-500 */
+        }
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1f2937;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #4b5563;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #6b7280;
+        }
+        /* Watermark style */
+        .watermark {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 15vw; /* Responsive font size */
+            font-weight: 800; /* Extra Bold */
+            color: rgba(255, 255, 255, 0.04); /* Very faint white */
+            pointer-events: none; /* Allows clicking through it */
+            z-index: 9999; /* Ensures it's on top of everything */
+            white-space: nowrap; /* Prevents text wrapping */
+            user-select: none; /* Prevents text selection */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-300">
+
+    <!-- Watermark Layer -->
+    <div class="watermark">TEAMDRCAT</div>
+
+    <div class="table-container p-4 sm:p-6 lg:p-8">
+        <header class="text-center mb-8">
+            <h1 class="text-3xl sm:text-4xl font-bold text-white mb-2">Cẩm Nang Toàn Diện Về Viêm Ruột Thừa Cấp</h1>
+            <p class="text-base text-gray-400 font-bold">Dữ liệu được biên soạn và tổng hợp bởi TEAMDRCAT dựa trên kiến thức chuẩn Y Hà Nội và các Hướng dẫn Y Khoa cập nhật.</p>
+        </header>
+
+        <!-- Container for the table with horizontal scroll on small screens -->
+        <div class="overflow-x-auto bg-gray-800 rounded-lg shadow-2xl">
+            <table class="w-full text-sm sm:text-base">
+                <thead class="bg-gray-700 text-gray-100 uppercase text-xs sm:text-sm tracking-wider">
+                    <tr>
+                        <th class="p-4 w-1/4 sm:w-1/5 lg:w-1/6 font-semibold">Hạng mục</th>
+                        <th class="p-4 font-semibold">Nội dung chi tiết</th>
+                    </tr>
+                </thead>
+                <tbody id="theory-table-body" class="divide-y divide-gray-700">
+                    <!-- Data will be dynamically inserted here by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+
+        <footer class="text-center mt-8 text-gray-500 text-sm">
+            <!-- Footer content removed as requested -->
+        </footer>
+    </div>
+
+    <script>
+        const appendicitisData = [
+            {
+                category: "Đại cương & Dịch tễ học",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">Định nghĩa:</strong> Viêm ruột thừa (VRT) cấp là một cấp cứu ngoại khoa thường gặp nhất trong các bệnh lý cấp cứu ổ bụng.</p>
+                    <p class="mb-2"><strong class="text-sky-400">Tần suất:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>Ở Pháp (2006), tỷ lệ là 166/100.000 dân.</li>
+                        <li>Ở Hoa Kỳ, hàng năm có khoảng 1% các trường hợp phẫu thuật là do VRT.</li>
+                        <li>Tại Việt Nam (BV Việt Đức, 1980-1984), VRT chiếm 53,38% các ca mổ cấp cứu bụng.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Đối tượng:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Tuổi:</strong> Bệnh hiếm gặp ở trẻ em dưới 3 tuổi. Bệnh tăng dần và gặp nhiều nhất ở lứa tuổi thanh thiếu niên (10-20 tuổi), sau đó giảm dần.</li>
+                        <li><strong>Giới:</strong> Tỷ lệ Nam/Nữ ở người trẻ là 2/3, ở người già là 1/1.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Giải phẫu & Sinh lý bệnh",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">Giải phẫu Ruột thừa (RT):</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>Là một phần ống tiêu hóa, đầu tịt, gốc mở vào đáy manh tràng.</li>
+                        <li><strong>Kích thước:</strong> Dài trung bình 8-10 cm, đường kính khoảng 6-8 mm.</li>
+                        <li><strong>Vị trí gốc RT:</strong> Luôn hằng định, tại nơi hội tụ của ba dải cơ dọc, dưới góc hồi manh tràng 2-3 cm. Đây là mốc giải phẫu quan trọng.</li>
+                        <li><strong>Vị trí đầu RT:</strong> Thay đổi (sau manh tràng, tiểu khung, dưới gan...).</li>
+                        <li><strong>Mạch máu:</strong> Động mạch ruột thừa là nhánh tận của động mạch hồi manh đại trùng tràng.</li>
+                        <li><strong>Mô học:</strong> Lớp dưới niêm mạc chứa các nang bạch huyết, phát triển mạnh ở tuổi 12-20.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Sinh lý bệnh:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li>Bệnh gây ra do <strong class="text-amber-400">nhiễm khuẩn trong lòng ruột thừa bị bít tắc</strong>.</li>
+                        <li>Sự bít tắc làm ứ đọng dịch tiết, tăng áp lực trong lòng RT.</li>
+                        <li>Tăng áp lực gây ứ trệ tuần hoàn, thiếu máu nuôi dưỡng, tạo điều kiện cho vi khuẩn phát triển và xâm nhập thành ruột thừa.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Nguyên nhân & Cơ chế bệnh sinh",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">Nguyên nhân gây tắc nghẽn:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Trẻ em & thanh niên:</strong> Chủ yếu do <strong class="text-amber-400">quá sản tổ chức lympho</strong>.</li>
+                        <li><strong>Người lớn:</strong> Thường do <strong class="text-amber-400">sỏi phân (fecalith)</strong>.</li>
+                        <li><strong>Nguyên nhân khác:</strong> Dị vật, ký sinh trùng (giun đũa), khối u.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Cơ chế bệnh sinh:</strong></p>
+                    <ol class="list-decimal list-inside pl-4 space-y-1">
+                        <li><strong>Bít tắc lòng ruột thừa.</strong></li>
+                        <li><strong>Tăng áp lực nội lòng:</strong> Dịch tiết ứ đọng.</li>
+                        <li><strong>Thiếu máu cục bộ:</strong> Áp lực cản trở tuần hoàn.</li>
+                        <li><strong>Nhiễm khuẩn:</strong> Vi khuẩn (E. Coli, Bacteroides) phát triển và xâm nhập.</li>
+                        <li><strong>Hoại tử & Thủng:</strong> Thành RT vỡ, gây viêm phúc mạc hoặc áp xe.</li>
+                    </ol>
+                `
+            },
+            {
+                category: "Giải phẫu bệnh & Diễn tiến",
+                content: `
+                    <p class="mb-2">Bệnh tiến triển qua 4 giai đoạn:</p>
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Viêm RT xuất tiết (sung huyết):</strong> RT to, phù nề, sung huyết. Vi thể có xâm nhập bạch cầu.</li>
+                        <li><strong>Viêm RT mủ:</strong> RT sưng to, có giả mạc, lòng chứa mủ. Vi thể có nhiều ổ áp xe nhỏ ở thành.</li>
+                        <li><strong>Viêm RT hoại tử:</strong> RT có màu lá úa, đám hoại tử đen. Vi thể có hoại tử toàn bộ thành.</li>
+                        <li><strong>Viêm RT vỡ (thủng):</strong> Hậu quả của hoại tử. Gây viêm phúc mạc hoặc áp xe.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Triệu chứng Lâm sàng",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">Cơ năng:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Đau bụng:</strong> Dấu hiệu quan trọng nhất. Thường <strong class="text-amber-400">khởi phát quanh rốn/thượng vị, sau đó di chuyển và khu trú ở Hố chậu phải (HCP)</strong>. Đau âm ỉ, liên tục.</li>
+                        <li><strong>Rối loạn tiêu hóa:</strong> Buồn nôn, nôn, chán ăn.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Toàn thân:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Sốt:</strong> Thường sốt nhẹ 37.5°C - 38.5°C.</li>
+                        <li><strong>Dấu hiệu nhiễm khuẩn:</strong> Môi khô, lưỡi bẩn.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Thực thể:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Ấn đau HCP:</strong> Dấu hiệu quan trọng. Điểm đau chói thường gặp là <strong class="text-amber-400">McBurney</strong>.</li>
+                        <li><strong>Phản ứng thành bụng HCP:</strong> Dấu hiệu có tính quyết định. Co cứng thường xuất hiện muộn.</li>
+                        <li><strong>Dấu hiệu Blumberg (phản ứng dội):</strong> Đau tăng khi đột ngột nhấc tay.</li>
+                        <li><strong>Dấu hiệu Rovsing:</strong> Ấn Hố chậu trái gây đau HCP.</li>
+                        <li><strong>Thăm trực tràng/âm đạo:</strong> Có thể thấy túi cùng phải phồng, đau.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Cận lâm sàng",
+                content: `
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Xét nghiệm máu:</strong>
+                            <ul class="list-['-_'] list-inside pl-6">
+                                <li><strong>Bạch cầu tăng > 10,000/mm³</strong>, Neutrophil tăng > 75%. (Lưu ý: 20-30% trường hợp có BC bình thường).</li>
+                                <li><strong>CRP tăng cao</strong>.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Siêu âm bụng:</strong> Lựa chọn đầu tay.
+                            <ul class="list-['-_'] list-inside pl-6">
+                                <li>Tiêu chuẩn: RT có đường kính > 6mm, thành dày > 3mm, <strong class="text-amber-400">không xẹp khi đè ép</strong>, đau khi ấn đầu dò.</li>
+                                <li>Dấu hiệu khác: Sỏi phân, thâm nhiễm mỡ, dịch quanh RT.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Chụp CT scan:</strong> Độ nhạy và đặc hiệu rất cao, dùng cho ca khó.
+                            <ul class="list-['-_'] list-inside pl-6">
+                                <li>Dấu hiệu tương tự siêu âm nhưng rõ nét hơn, đánh giá tốt biến chứng.</li>
+                            </ul>
+                        </li>
+                        <li><strong>Nội soi ổ bụng:</strong> Vừa chẩn đoán vừa điều trị trong các ca không chắc chắn (đặc biệt ở phụ nữ).</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Chẩn đoán",
+                content: `
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li>Chẩn đoán chủ yếu dựa vào lâm sàng với tam chứng kinh điển: <strong class="text-amber-400">Đau HCP + Sốt + Phản ứng thành bụng HCP</strong>.</li>
+                        <li><strong>Thang điểm Alvarado:</strong> Hỗ trợ chẩn đoán và tiên lượng nguy cơ.
+                            <ul class="list-['-_'] list-inside pl-6">
+                                <li><strong>9-10 điểm:</strong> Chẩn đoán VRT rất cao.</li>
+                                <li><strong>7-8 điểm:</strong> Khả năng cao là VRT.</li>
+                                <li><strong>5-6 điểm:</strong> Nghi ngờ, cần theo dõi hoặc làm thêm CLS.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                category: "Các thể lâm sàng",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">Theo vị trí:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Sau manh tràng:</strong> Đau hông lưng, phản ứng bụng không rõ, dấu hiệu <strong class="text-amber-400">Psoas (+)</strong>.</li>
+                        <li><strong>Tiểu khung:</strong> Đau thấp, triệu chứng tiết niệu/trực tràng, dấu hiệu <strong class="text-amber-400">Obturator (+)</strong>.</li>
+                        <li><strong>Dưới gan:</strong> Đau hạ sườn phải, nhầm với viêm túi mật.</li>
+                        <li><strong>Hố chậu trái:</strong> Do đảo ngược phủ tạng.</li>
+                    </ul>
+                    <p class="mt-2 mb-2"><strong class="text-sky-400">Theo cơ địa:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Trẻ nhỏ:</strong> Tiến triển nhanh đến vỡ, triệu chứng không điển hình (sốt cao, tiêu chảy).</li>
+                        <li><strong>Người già:</strong> Triệu chứng mờ nhạt, ít sốt, dễ chẩn đoán muộn, tỷ lệ biến chứng cao. Có thể gặp thể giả u.</li>
+                        <li><strong>Phụ nữ có thai:</strong> Vị trí đau thay đổi (cao dần), chẩn đoán khó, nguy cơ cho mẹ và thai cao.</li>
+                    </ul>
+                     <p class="mt-2 mb-2"><strong class="text-sky-400">Theo biến chứng:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-1">
+                        <li><strong>Viêm phúc mạc toàn thể:</strong> Đau và co cứng khắp bụng, tình trạng nhiễm độc nặng.</li>
+                        <li><strong>Áp xe ruột thừa:</strong> Khối căng đau chói ở HCP, sốt cao dao động.</li>
+                        <li><strong>Đám quánh ruột thừa:</strong> Mảng cứng, ít đau, sốt nhẹ, đến muộn.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Chẩn đoán phân biệt",
+                content: `
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Bệnh lý Tiết niệu:</strong> Cơn đau quặn thận, viêm bể thận.</li>
+                        <li><strong>Bệnh lý Phụ khoa:</strong> Viêm phần phụ (PID), u nang buồng trứng xoắn/vỡ, chửa ngoài tử cung.</li>
+                        <li><strong>Bệnh lý Tiêu hóa khác:</strong> Viêm hạch mạc treo, viêm túi thừa Meckel, viêm túi mật, thủng dạ dày, đợt cấp bệnh Crohn, u manh tràng.</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Điều trị",
+                content: `
+                    <p class="mb-2"><strong class="text-sky-400">I. Nguyên tắc & Điều trị VRT cấp chưa biến chứng:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Nguyên tắc:</strong> Điều trị viêm ruột thừa cấp là <strong class="text-amber-400">phẫu thuật cấp cứu cắt bỏ ruột thừa</strong>. Mổ sớm để tránh biến chứng. Kháng sinh chỉ có vai trò dự phòng trước mổ và điều trị hỗ trợ.</li>
+                        <li><strong class="text-cyan-400">1. Phẫu thuật nội soi (PTNS):</strong> Lựa chọn ưu tiên hiện nay.
+                            <ul class="list-['-_'] list-inside pl-6 space-y-1">
+                                <li><em>Ưu điểm:</em> Ít đau, thẩm mỹ (sẹo nhỏ), hồi phục nhanh, thời gian nằm viện ngắn, cho phép thám sát toàn bộ ổ bụng (quan trọng ở phụ nữ).</li>
+                                <li><em>Kỹ thuật:</em> Thường đặt 3 trocars (rốn, hố chậu trái, trên xương mu). Xử lý mạc treo RT bằng dao điện, clip hoặc stapler. Xử lý gốc RT bằng <strong class="text-amber-400">Endoloop</strong> (vòng chỉ thắt sẵn) hoặc stapler. Bệnh phẩm được cho vào túi (endobag) để lấy ra ngoài, giảm nguy cơ nhiễm trùng vết mổ.</li>
+                            </ul>
+                        </li>
+                         <li><strong class="text-cyan-400">2. Mổ mở kinh điển:</strong>
+                            <ul class="list-['-_'] list-inside pl-6 space-y-1">
+                                <li><em>Đường mổ:</em> Phổ biến nhất là đường <strong class="text-amber-400">McBurney</strong> (chéo ở HCP). Đường trắng giữa dưới rốn được dùng khi nghi ngờ có biến chứng.</li>
+                                <li><em>Kỹ thuật cắt xuôi dòng:</em> Phẫu tích, thắt và cắt động mạch & mạc treo RT từ ngọn đến gốc. Buộc chỉ sát gốc RT. Cắt RT, có thể khâu vùi mỏm RT hoặc không (nếu manh tràng phù nề).</li>
+                                <li><em>Kỹ thuật cắt ngược dòng:</em> Áp dụng cho ca khó (RT sau manh tràng). Cắt và xử lý gốc RT trước, sau đó mới cắt mạc treo và mạch máu từ gốc ra ngọn.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                    <p class="mt-4 mb-2"><strong class="text-sky-400">II. Xử trí các biến chứng:</strong></p>
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong class="text-red-400">1. Viêm phúc mạc toàn thể:</strong>
+                            <ul class="list-['-_'] list-inside pl-6 space-y-1">
+                                <li><strong>Hồi sức tích cực:</strong> Bù dịch, điện giải, kháng sinh phổ rộng ngay lập tức.</li>
+                                <li><strong>Phẫu thuật cấp cứu:</strong> Mổ đường trắng giữa để thám sát toàn diện.</li>
+                                <li><strong>Trong mổ:</strong> Cắt bỏ ruột thừa (kiểm soát nguồn nhiễm trùng), <strong class="text-amber-400">rửa sạch ổ bụng</strong> bằng nhiều lít nước muối ấm, đặt dẫn lưu ở các vị trí thấp (như túi cùng Douglas).</li>
+                                <li><strong>Lưu ý:</strong> Nếu gốc RT và manh tràng viêm mủn, hoại tử, cân nhắc <strong class="text-amber-400">mở thông manh tràng (cecostomy)</strong> để tránh bục mỏm RT. Vết mổ thường để hở da hoặc khâu thưa.</li>
+                            </ul>
+                        </li>
+                        <li><strong class="text-orange-400">2. Áp xe ruột thừa:</strong>
+                            <ul class="list-['-_'] list-inside pl-6 space-y-1">
+                                <li><strong>Lựa chọn hàng đầu:</strong> <strong class="text-amber-400">Dẫn lưu ổ áp xe qua da</strong> dưới hướng dẫn của siêu âm hoặc CT, kết hợp kháng sinh tĩnh mạch. Đây là phương pháp ít xâm lấn và hiệu quả cao.</li>
+                                <li><em>Các đường dẫn lưu khác:</em> Qua ngã trực tràng/âm đạo nếu áp xe ở túi cùng Douglas.</li>
+                                <li><strong>Cắt ruột thừa trì hoãn (Interval appendectomy):</strong> Lên kế hoạch phẫu thuật sau 3-6 tháng để ngăn ngừa tái phát.</li>
+                            </ul>
+                        </li>
+                        <li><strong class="text-yellow-400">3. Đám quánh ruột thừa:</strong>
+                            <ul class="list-['-_'] list-inside pl-6 space-y-1">
+                                <li><strong>Thể duy nhất không mổ cấp cứu.</strong></li>
+                                <li><strong>Điều trị:</strong> Nhập viện, điều trị bảo tồn bằng <strong class="text-amber-400">kháng sinh tĩnh mạch</strong>.</li>
+                                <li><strong>Theo dõi sát:</strong> Cần theo dõi lâm sàng và cận lâm sàng (siêu âm, bạch cầu) để phát hiện sớm nếu đám quánh tiến triển thành áp xe (sốt cao lại, đau tăng, khối căng hơn). Nếu áp xe hóa thì xử trí như áp xe.</li>
+                                <li><strong>Cắt ruột thừa trì hoãn:</strong> Tương tự như áp xe, lên kế hoạch phẫu thuật sau 3-6 tháng.</li>
+                            </ul>
+                        </li>
+                    </ul>
+                `
+            },
+            {
+                category: "Biến chứng sau mổ",
+                content: `
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Chảy máu:</strong> Do tuột chỉ buộc động mạch mạc treo RT.</li>
+                        <li><strong>Nhiễm trùng vết mổ (Áp xe thành bụng):</strong> Biến chứng thường gặp nhất. Xử trí: cắt chỉ, tháo mủ, thay băng.</li>
+                        <li><strong>Áp xe tồn lưu trong ổ bụng:</strong> Do rửa bụng không sạch, thường ở túi cùng Douglas. Chẩn đoán bằng CT, điều trị bằng dẫn lưu qua da hoặc phẫu thuật lại.</li>
+                        <li><strong>Viêm phúc mạc sau mổ:</strong> Biến chứng nặng, thường do <strong class="text-amber-400">bục mỏm ruột thừa</strong>. Cần mổ lại cấp cứu.</li>
+                        <li><strong>Rò manh tràng:</strong> Tỷ lệ thấp, thường tự khỏi.</li>
+                        <li><strong>Tắc ruột sau mổ:</strong><br>
+                        - <strong class="text-amber-400">Sớm:</strong> thường do liệt ruột cơ năng.<br>
+                        - <strong class="text-amber-400">Muộn:</strong> do dính ruột hoặc dây chằng (tỷ lệ 2-3%).</li>
+                    </ul>
+                `
+            },
+            {
+                category: "Tiên lượng & Giáo dục sức khỏe",
+                content: `
+                    <ul class="list-disc list-inside pl-4 space-y-2">
+                        <li><strong>Tỷ lệ tử vong:</strong> Rất thấp (< 0.1%) ở ca chưa biến chứng. Cao hơn ở người già, trẻ nhỏ và ca có viêm phúc mạc (0.5%).</li>
+                        <li><strong>Phục hồi:</strong> Hồi phục nhanh, đặc biệt sau mổ nội soi. Có thể hoạt động mạnh sau 1 tháng.</li>
+                        <li><strong>Giáo dục sức khỏe:</strong> Cần tư vấn cho bệnh nhân về nguy cơ tắc ruột muộn sau mổ và hướng dẫn nhận biết sớm các triệu chứng để đến viện kịp thời.</li>
+                    </ul>
+                `
+            }
+        ];
+
+        function populateTable() {
+            const tableBody = document.getElementById('theory-table-body');
+            let tableHTML = '';
+            appendicitisData.forEach(item => {
+                tableHTML += `
+                    <tr class="bg-gray-800 hover:bg-gray-700/50 transition-colors duration-200 cursor-pointer" onclick="highlightRow(this)">
+                        <th class="p-4 font-semibold text-sky-400">${item.category}</th>
+                        <td class="p-4 text-gray-300">${item.content}</td>
+                    </tr>
+                `;
+            });
+            tableBody.innerHTML = tableHTML;
+        }
+
+        let lastHighlightedRow = null;
+        function highlightRow(row) {
+            if (lastHighlightedRow) {
+                lastHighlightedRow.classList.remove('highlight');
+            }
+            row.classList.add('highlight');
+            lastHighlightedRow = row;
+        }
+
+        document.addEventListener('DOMContentLoaded', populateTable);
+    </script>
+
+</body>
+</html>
+
